@@ -123,6 +123,10 @@ func TestVerifyCommand(t *testing.T) {
 }
 
 func TestCollectFilesRecursive(t *testing.T) {
+	if testing.Short() {
+		t.Skip("skipping integration test")
+	}
+
 	testDataRoot := filepath.Join("..", "..", "..", "test", "testdata")
 
 	t.Run("collect from basic directory", func(t *testing.T) {

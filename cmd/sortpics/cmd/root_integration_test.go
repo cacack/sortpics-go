@@ -291,6 +291,10 @@ func TestCleanEmptyDirectoriesWithDSC(t *testing.T) {
 }
 
 func TestCollectFiles(t *testing.T) {
+	if testing.Short() {
+		t.Skip("skipping integration test")
+	}
+
 	testDataDir := filepath.Join("..", "..", "..", "test", "testdata", "basic")
 
 	t.Run("non-recursive", func(t *testing.T) {
